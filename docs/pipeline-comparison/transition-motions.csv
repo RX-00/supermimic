@@ -1,0 +1,3 @@
+split,family,motion,actor,take,date,content,frames,fps,sha256,supermimic_300k_member
+validation,turns,turn_start_walk_0090_003__A024,A024,turn_start_walk_0090_003,220713,turn_walk_090_L,139,50,b2dae46b690b8bd497ec706e3d6995cab9b5d0947df42cf925c0eef5631ef49c,True
+validation,jumping,exercise_1_001__A039,A039,exercise_1_001,220727,jumping_jack,303,50,5da6c97ea0189c6b4fa81a58accac5b5d58e11aba25f934e5f64a575476df10a,True

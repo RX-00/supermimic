@@ -1,0 +1,194 @@
+[
+  {
+    "video": "floor.mp4",
+    "motion": "crawl_ff_loop_270_R_003__A231",
+    "revision": "none",
+    "selection": "Median paired mean path error where one actor succeeded; no paired success in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.17360853364947534",
+        "observed": "373",
+        "planned": "373",
+        "trace_sha256": "bc647aa2753687409f40eada121e8312117cd4024066edea25a4d8e1512e07b3"
+      },
+      "Wbc-G1-Zest": {
+        "primary_success": "0",
+        "status": "completed",
+        "path_m_mean": "0.687932149078027",
+        "observed": "373",
+        "planned": "373",
+        "trace_sha256": "4804e180201e5ce743bb801da1dbe3c9867ae10740eab48e5bc62b84cb1435a9"
+      }
+    }
+  },
+  {
+    "video": "jumping.mp4",
+    "motion": "turn_jump_360_R_002__A237",
+    "revision": "none",
+    "selection": "Paired success nearest median mean path error in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.0874555180330982",
+        "observed": "150",
+        "planned": "150",
+        "trace_sha256": "84e74352849ef1e60a0456db080e265d9d27b650fbf54ed566909362fe689141"
+      },
+      "Wbc-G1-Zest": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.16136842461821696",
+        "observed": "150",
+        "planned": "150",
+        "trace_sha256": "4e30be05a3ecf51fe95f6ca3829dab36fb7cc625f5bf99c61e123ea9314f3854"
+      }
+    }
+  },
+  {
+    "video": "locomotion.mp4",
+    "motion": "walk_hands_on_back_start_001__A064",
+    "revision": "none",
+    "selection": "Paired success nearest median mean path error in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.1237465167098667",
+        "observed": "145",
+        "planned": "145",
+        "trace_sha256": "fdc1f633b7ad36f236173c4061822cb2796300b6437d1a2d0f1be7fa9b0e8b43"
+      },
+      "Wbc-G1-Zest": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.1580292270022105",
+        "observed": "145",
+        "planned": "145",
+        "trace_sha256": "2ed89cc1eaa981b4db9ba080fe4791e0782d2f78c2094289c0e5fb90212e7464"
+      }
+    }
+  },
+  {
+    "video": "turns.mp4",
+    "motion": "turn_jog_270_001__A071",
+    "revision": "none",
+    "selection": "Paired success nearest median mean path error in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.2477523053998363",
+        "observed": "210",
+        "planned": "210",
+        "trace_sha256": "58f400814ebe2e821207be69360d389616bd808af63b399097d7f0f5b37cd198"
+      },
+      "Wbc-G1-Zest": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.26442661303526627",
+        "observed": "210",
+        "planned": "210",
+        "trace_sha256": "a82af7e7231521069cb906882bbcc1c64e808abc6dc76e82b2573816c16bd3ff"
+      }
+    }
+  },
+  {
+    "video": "upper_body.mp4",
+    "motion": "don_t_know_2_003__A064",
+    "revision": "none",
+    "selection": "Paired success nearest median mean path error in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.011484902270637835",
+        "observed": "134",
+        "planned": "134",
+        "trace_sha256": "df6a2cb91f9f9d130a2e666ac564e9eca997323191c4f797ce17625111de2d57"
+      },
+      "Wbc-G1-Zest": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.03914965604935504",
+        "observed": "134",
+        "planned": "134",
+        "trace_sha256": "d30464c24967bf798af4201c5f2c5acf1ac3f3dbff0c87ea985cedfbefc8d361"
+      }
+    }
+  },
+  {
+    "video": "revision.mp4",
+    "motion": "run_start_180_R_003__A335",
+    "revision": "slow",
+    "selection": "Largest post-revision commanded joint travel among paired successes",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.23380699938724575",
+        "observed": "153",
+        "planned": "153",
+        "trace_sha256": "2b923ca16cf16d4e0d4a4d2a5f038481547663a5ce36e779727e078c935314fb"
+      },
+      "Wbc-G1-Zest": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.1683524981186561",
+        "observed": "153",
+        "planned": "153",
+        "trace_sha256": "927622c795b17a139b3394864ad68a7302aa8acdc6a774f358755b9a2df1a6da"
+      }
+    }
+  },
+  {
+    "video": "fall.mp4",
+    "motion": "dance_basic_chaines_270_R_001__A306",
+    "revision": "none",
+    "selection": "Largest coverage gap where exactly one controller fell",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.06436110566984257",
+        "observed": "322",
+        "planned": "322",
+        "trace_sha256": "0d805d9a63063a49602c9268f803f037fbbcdd598976fb032e527a7a2c6f4324"
+      },
+      "Wbc-G1-Zest": {
+        "primary_success": "0",
+        "status": "fall",
+        "path_m_mean": "0.06650761013788992",
+        "observed": "90",
+        "planned": "322",
+        "trace_sha256": "46c1c4dec383944cb1056141cc3b0d13165d0e714f3d6204fb4f6761f374c1d6"
+      }
+    }
+  },
+  {
+    "video": "drift.mp4",
+    "motion": "dance_basic_chaines_306_R_002__A306",
+    "revision": "none",
+    "selection": "Largest individual mean path error among pairs that finished",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.05405896178599123",
+        "observed": "297",
+        "planned": "297",
+        "trace_sha256": "a5b603420797cc1947b9a1608aac68f07912de7064f00e78d27b2a64ebac22c3"
+      },
+      "Wbc-G1-Zest": {
+        "primary_success": "0",
+        "status": "completed",
+        "path_m_mean": "1.6761129097274516",
+        "observed": "297",
+        "planned": "297",
+        "trace_sha256": "17e95386beed1bd66656e2e872b080f7f7556cf0896dd723c31262288923bcf1"
+      }
+    }
+  }
+]

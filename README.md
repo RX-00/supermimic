@@ -50,6 +50,7 @@ uv run --locked python -m supermimic.scripts.play "$TASK" \
 | I want to… | Start here |
 | --- | --- |
 | Understand the actor, motion goals, world model and training loop | [How the policies work](docs/policies.md#how-the-policies-work) |
+| Compare existing SuperMimic and WBC checkpoints for a slower G1 planner | [Held-out tracking results and matched training comparison](docs/pipeline-comparison/report.md) |
 | Choose GenCoord, MaxCoord, a sensor-only policy or a full-state baseline | [Checkpoint catalog](docs/policies.md#choose-a-checkpoint) |
 | Inspect a motion, record a video or replay a failure | [Playback and video](docs/policies.md#playback-and-video) |
 | Run two full sweeps, interpret a report or test code changes | [Testing a policy](docs/policies.md#test-a-policy) |

@@ -1,0 +1,224 @@
+{
+  "curves": [
+    {
+      "seed": 42,
+      "step": 10000,
+      "checkpoint": "2e0c77155c2d9ffac99a5d2adbfad98754286f12c91780c499e6acdbacac98c1",
+      "success": 0.19579814921920186,
+      "path": 0.4295862861748113,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 50000,
+      "checkpoint": "52590e35ae4f658c593aee09e1b877bd8df60325485f64bfe5b2ac7d61b77de4",
+      "success": 0.28998264893001735,
+      "path": 0.3320116625004596,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 100000,
+      "checkpoint": "68c1936ccb5699979241cd9a392eb0144b014f16d0b90b62134d4cfa37347e97",
+      "success": 0.2825534991324465,
+      "path": 0.33862295823689825,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 150000,
+      "checkpoint": "343791de99ae53c695dca9492a4b13fba5eb5b6b4109099305b020e98d0938dd",
+      "success": 0.33879410063620585,
+      "path": 0.3660896672676094,
+      "selected": true
+    },
+    {
+      "seed": 42,
+      "step": 200000,
+      "checkpoint": "50bc618193acefebc8d6e170e68f19891c5fd7d6256ff2704d8967f8ec5c8d16",
+      "success": 0.3028831694621168,
+      "path": 0.3576186183021423,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 250000,
+      "checkpoint": "ad57e47673e2f9cfc064b98df822067e5b01c2173f09d87a02c7adb4d02463e8",
+      "success": 0.3064314632735685,
+      "path": 0.3771463885892825,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 300000,
+      "checkpoint": "0fbfbbd5def6df9a8c92a634599d6e64770ded141cc7dcb912056b3833cf1a8d",
+      "success": 0.3288374783111625,
+      "path": 0.35441898880364114,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 10000,
+      "checkpoint": "02095699b86eb30d1939b8bb019a78f36bf10884943414fb64e1c80ea63a3a6d",
+      "success": 0.24690572585309425,
+      "path": 0.4383449822124523,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 50000,
+      "checkpoint": "9dad666b8f95c866a39ac90e2f3b8b0294ea7dfb1594ceabb0a242f37e029245",
+      "success": 0.4194303065355697,
+      "path": 0.34912270189382955,
+      "selected": true
+    },
+    {
+      "seed": 43,
+      "step": 100000,
+      "checkpoint": "f18fce5fd7b401bedce3f397edb8ddd0835d9f6f34f5a87cc3fc79faa8a4a512",
+      "success": 0.31615673799884325,
+      "path": 0.37059438590196897,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 150000,
+      "checkpoint": "37bc8e75f2ee83d56f3183f41cb38589aa6e6e08abb39d173d25e369d3a6ef69",
+      "success": 0.3206304222093696,
+      "path": 0.3911813924555011,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 200000,
+      "checkpoint": "f6e0f3ee61abb21b30c74fba39d8ad71b39e5d290a70e3d9dab23f975ecc7e32",
+      "success": 0.2688606130711394,
+      "path": 0.37852288034080017,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 250000,
+      "checkpoint": "5308aa363bf92ae1929c5e0b7be51d917d7ad3a530459c27c7ab080535719f1a",
+      "success": 0.27814632735685363,
+      "path": 0.3777131414960583,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 300000,
+      "checkpoint": "e1243e2f22ea207a0ad99d4edb22fd64596f2f04e4705483a7e08c304fcde5df",
+      "success": 0.3078166570271833,
+      "path": 0.36415787177480297,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 10000,
+      "checkpoint": "aeae8a735699c20054f0a6bb69a24d19162fde6c5aed56ff02a945b929cabc13",
+      "success": 0.31009253903990747,
+      "path": 0.4122121493124383,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 50000,
+      "checkpoint": "eecf3c2bbcb46f927e5e7a1ef548ef76cfed2310e18cf725fbfec311dd13a079",
+      "success": 0.37988143435511856,
+      "path": 0.3427975047066427,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 100000,
+      "checkpoint": "75eaffde4793f3b4342cde769ce2337c1553094173397c72d50d86913a2625b3",
+      "success": 0.34823308270676695,
+      "path": 0.3581007757679399,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 150000,
+      "checkpoint": "926c94e8b318c71268fdebf7c3d277d6ad0dc1b9e3dd340bcdb2c1fea8230dcf",
+      "success": 0.38725563909774435,
+      "path": 0.3520860066446122,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 200000,
+      "checkpoint": "37d085f0cca60905bcc876237fe91a9183b45c7b5ffb8b29582548833a9369f4",
+      "success": 0.4313533834586466,
+      "path": 0.3585213456929376,
+      "selected": true
+    },
+    {
+      "seed": 44,
+      "step": 250000,
+      "checkpoint": "c76704f98479bcc66ea6ef9ad9fdeafbe01465e8073e1ad7bf611647ffaead6b",
+      "success": 0.40735396182764605,
+      "path": 0.3532432756821975,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 300000,
+      "checkpoint": "c0f867ac5ecf89d5235d1d0afb9371b0212e0809d8580515cf03122b0dce8051",
+      "success": 0.3870908039329092,
+      "path": 0.3719370741977629,
+      "selected": false
+    }
+  ],
+  "planner_grid": [
+    {
+      "rate": 2,
+      "preview_steps": 5,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 2,
+      "preview_steps": 15,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 2,
+      "preview_steps": 45,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 5,
+      "preview_steps": 5,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 5,
+      "preview_steps": 15,
+      "primary_success": 0.016666666666666666
+    },
+    {
+      "rate": 5,
+      "preview_steps": 45,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 10,
+      "preview_steps": 5,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 10,
+      "preview_steps": 15,
+      "primary_success": 0.008333333333333333
+    },
+    {
+      "rate": 10,
+      "preview_steps": 45,
+      "primary_success": 0.0
+    }
+  ],
+  "interface": {
+    "rate": 2,
+    "preview_steps": 5,
+    "primary_success": 0.0
+  }
+}
