@@ -55,3 +55,11 @@ Regenerate synchronized examples from the same states by using the BONES manifes
 ```
 
 The `matched-g1-comparison-results.service` user unit scores finished validation milestones and writes the cost-matched and final selected held-out results. Selection waits for the three complete WBC curves. The common 2 Hz / 0.90 s comparison is available as soon as checkpoints on either side of the GPU-hour target have been validated. The selected interfaces for both pipelines are subsequently rerun on both sets of weights. [Results queue](../../scripts/comparison/finish_matched.py) · [Cost and trial table generation](../../scripts/comparison/progress_tables.py) · [Closed-loop controls](https://github.com/RX-00/wbc-mjlab/blob/a5fde13/scripts/comparison/controls.py)
+
+Verify the decision, family, native reproduction and available equal-cost table rows against their published CSVs from the repository root.
+
+```bash
+.venv/bin/python scripts/comparison/verify_report.py docs/pipeline-comparison
+```
+
+A 200-iteration seed-44 timing run on the workstation used the checksummed cluster source, training split and image. The persistent service `wbc-preview-local44-timing.service` owned the GPU process after launcher exit and finished with status 0. Its console, ownership and failure status are under `$RUN/wbc-local-44/console`. Iterations 50–150 averaged 1.189 s locally versus 1.084 s on wolf in the same iteration range for seed 42. Wolf's observed full-run pace and the remaining queue delay favored leaving the production seed on wolf. [Timing and process evidence](data/local-throughput.json)

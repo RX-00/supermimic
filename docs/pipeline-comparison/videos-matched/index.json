@@ -1,0 +1,170 @@
+[
+  {
+    "video": "jumping.mp4",
+    "motion": "turn_jump_270_004__A069",
+    "revision": "none",
+    "selection": "Paired success nearest median mean path error in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.16918316194231123",
+        "observed": "112",
+        "planned": "112",
+        "trace_sha256": "8bffdbe105ebac2bae1fb2f1888acdc8fad7d4f3b3c6bc305ca90a9bbf4117d6"
+      },
+      "Wbc-G1-Preview": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.265922122871407",
+        "observed": "112",
+        "planned": "112",
+        "trace_sha256": "bfa929629d79bae87a00aaaa9039a9a76c47f7e8e12133c13e0a486b7adcc64e"
+      }
+    }
+  },
+  {
+    "video": "locomotion.mp4",
+    "motion": "walk_hands_on_back_stop_001__A069",
+    "revision": "none",
+    "selection": "Median paired mean path error where one actor succeeded; no paired success in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "0",
+        "status": "completed",
+        "path_m_mean": "0.7454105155168772",
+        "observed": "156",
+        "planned": "156",
+        "trace_sha256": "cd8b29c06821b37175d7d8c621002e05f28021df46426e52930ba58cc3bf64ee"
+      },
+      "Wbc-G1-Preview": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.20692610278960197",
+        "observed": "156",
+        "planned": "156",
+        "trace_sha256": "d95b10605a1b6484adbfc11f97de9579f3ac1e7f419cf44ae8a8926d35caac3a"
+      }
+    }
+  },
+  {
+    "video": "turns.mp4",
+    "motion": "turn_jog_270_002__A070",
+    "revision": "none",
+    "selection": "Median paired mean path error where one actor succeeded; no paired success in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.32533449589869856",
+        "observed": "187",
+        "planned": "187",
+        "trace_sha256": "84b77817d8f05019207eb12629ec7847914431f3626686f4c36519ae35f5c5e7"
+      },
+      "Wbc-G1-Preview": {
+        "primary_success": "0",
+        "status": "completed",
+        "path_m_mean": "0.42857164855128427",
+        "observed": "187",
+        "planned": "187",
+        "trace_sha256": "c28d51b0a9e3f9e6eb1fe21f67ad36822835b2223a95cb2acf99976532ee359f"
+      }
+    }
+  },
+  {
+    "video": "upper_body.mp4",
+    "motion": "don_t_know_006__A029",
+    "revision": "none",
+    "selection": "Paired success nearest median mean path error in this family",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.03269339305888353",
+        "observed": "119",
+        "planned": "119",
+        "trace_sha256": "ae49493edf6130730e4c14473e8fb0cd919ed42b7dda9c830779b3e4a6543b5c"
+      },
+      "Wbc-G1-Preview": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.029599189369439966",
+        "observed": "119",
+        "planned": "119",
+        "trace_sha256": "9bc2a35b98d3097ca1afa2b3ef9c426315ec917c1df9d22431d7b4ea3d087921"
+      }
+    }
+  },
+  {
+    "video": "revision.mp4",
+    "motion": "run_start_180_R_003__A346",
+    "revision": "slow",
+    "selection": "Largest post-revision commanded joint travel among paired successes",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.13361561858430213",
+        "observed": "151",
+        "planned": "151",
+        "trace_sha256": "f3f32970a8e38231f8b0591e3de9bbdf7a35c68badfe2c495b30f8d68e49ff37"
+      },
+      "Wbc-G1-Preview": {
+        "primary_success": "1",
+        "status": "completed",
+        "path_m_mean": "0.20269742572805086",
+        "observed": "151",
+        "planned": "151",
+        "trace_sha256": "454e9761dad3c95cae571e7541bd50be34e4d94a4743988785e116b8ba6f8dfd"
+      }
+    }
+  },
+  {
+    "video": "fall.mp4",
+    "motion": "crawl_ff_loop_180_R_001__A231",
+    "revision": "none",
+    "selection": "Largest coverage gap where exactly one controller fell",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "0",
+        "status": "fall",
+        "path_m_mean": "0.15243133200515457",
+        "observed": "44",
+        "planned": "365",
+        "trace_sha256": "e27b150107bbcf2cb98041708c8b9a0f2df9fa430547ba202d1648beb31357ce"
+      },
+      "Wbc-G1-Preview": {
+        "primary_success": "0",
+        "status": "completed",
+        "path_m_mean": "1.1593858722535006",
+        "observed": "365",
+        "planned": "365",
+        "trace_sha256": "473a19baa6806be66e25eff03ce869af341a3f261ecc4d369553f2f354ba968d"
+      }
+    }
+  },
+  {
+    "video": "drift.mp4",
+    "motion": "walk_hands_on_back_loop_001__A064",
+    "revision": "none",
+    "selection": "Largest individual mean path error among pairs that finished",
+    "outcomes": {
+      "SuperMimic-GenCoord-G1": {
+        "primary_success": "0",
+        "status": "completed",
+        "path_m_mean": "1.1992317656548648",
+        "observed": "177",
+        "planned": "177",
+        "trace_sha256": "c3488e43f79df3c2d5b8adfd428ff8e89e11a3219c154d1e0e87d61a9411bcd5"
+      },
+      "Wbc-G1-Preview": {
+        "primary_success": "0",
+        "status": "completed",
+        "path_m_mean": "1.6769643739247886",
+        "observed": "177",
+        "planned": "177",
+        "trace_sha256": "b959b78e64d2fc69f14140a0ad7145af2bd950b54362915c0d0985b479c0dc52"
+      }
+    }
+  }
+]

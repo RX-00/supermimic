@@ -1,0 +1,11 @@
+{
+  "difference": 0.0125,
+  "percentile95": [
+    -0.1,
+    0.125
+  ],
+  "replicates": 10000,
+  "training_seeds": 2,
+  "pairs_per_seed": 40,
+  "source_performances": 10
+}

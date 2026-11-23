@@ -24,7 +24,7 @@ WBC Zest had the best jumping result. Its lower CPU inference cost may also matt
 
 At 2 Hz, shortening SuperMimic's preview from 0.90 to 0.30 s reduced faithful tracking from 20 to 2 of 40. Even with 0.90 s packets, late in an update interval the actor cannot see its full native future window. The planner publishes joint positions and velocities and pelvis orientations on a 20 ms grid. The actor uses ten samples at offsets 0, 5, …, 45 ticks from the current controller time. The consumer retains the latest packet, holds its last pose and zeros velocities beyond its published end. A new packet replaces the previous one at its publication tick. WBC G1 and Zest consume the current reference sample and require reference torso height, gravity direction, linear and angular velocity plus joint positions. Derive torso fields from the same commanded trajectory through forward kinematics. [Planner implementation](https://github.com/RX-00/wbc-mjlab/blob/dcf0c00/scripts/comparison/planner.py)
 
-At the selected settings, continuation / slowdown success counts out of 20 were 10 / 10 for SuperMimic, 7 / 6 for Zest and 2 / 2 for G1. These counts include motions that failed before the revision. In a supplementary paired validation test, both eligible finalists also tracked a newly published transition to a planted pose on a turn and an exercise. Playback speed ramped to zero over one second, then the planner held the pose with zero commanded velocity. The two references had low terminal pelvis speed and feet near the ground. [Transition trials](data/transition.csv) · [Reference identities](transition-motions.csv)
+At the selected settings, continuation / slowdown success counts out of 20 were 10 / 10 for SuperMimic, 7 / 6 for Zest and 2 / 2 for G1. In each pair, recorded actions and physical states were identical until the revision. Eighteen of 20 SuperMimic and Zest pairs and 17 G1 pairs reached the new packet. Over the remaining common observed frames, the median change in mean path error from slowing was +0.009 m for SuperMimic, −0.021 m for Zest and −0.023 m for G1. [Paired revision records](data/existing-revisions.csv) In a supplementary paired validation test, both eligible finalists also tracked a newly published transition to a planted pose on a turn and an exercise. Playback speed ramped to zero over one second, then the planner held the pose with zero commanded velocity. The two references had low terminal pelvis speed and feet near the ground. [Transition trials](data/transition.csv) · [Reference identities](transition-motions.csv)
 
 Across 40 trials, median / 90th percentile of per-trial mean horizontal error were 0.243 / 0.505 m for SuperMimic, 0.343 / 1.016 m for Zest and 0.786 / 1.724 m for G1. The corresponding heading errors were 2.1° / 5.2°, 10.6° / 24.4° and 26.1° / 83.3°. Pose errors were 0.025 / 0.037 m, 0.038 / 0.055 m and 0.042 / 0.068 m. Raw errors describe observed frames, including each terminal state. A short fall can have small errors on these measures and still scores zero success.
 
@@ -39,7 +39,9 @@ The table compares the same approximately 14.2 GPU-hour budget and the same 2 Hz
 | 42 | 14.25 / 14.15 | 27.8% / 29.6% | 0.0% / 7.5% |
 | 43 | 14.21 / 14.43 | 26.7% / 29.5% | 5.0% / 0.0% |
 
-The external difference changes sign between the first two seeds. On the independent jumping family even the accepted legacy controller struggled. The remaining WBC seed and the comparison at validation-selected checkpoints are needed for the investment decision. [Matched validation trials](data/matched-validation.csv.gz) · [Matched test trials available so far](data/matched-test.csv.gz) · [GPU-hour learning curves and per-schedule summaries](data/matched-schedules.csv.gz)
+The WBC-minus-SuperMimic difference at this budget is +2.3 percentage points on BONES (paired 95% interval −2.2 to +6.8) and +1.25 points on LAFAN (−10.0 to +12.5). The external difference changes sign between seeds. These intervals resample two paired training seeds and source performances within family. [BONES interval](data/budget-interval-bones.json) · [LAFAN interval](data/budget-interval-lafan.json)
+
+On the independent jumping family even the accepted legacy controller struggled. The remaining WBC seed and the comparison at validation-selected checkpoints are needed for the investment decision. [Matched validation trials](data/matched-validation.csv.gz) · [Matched test trials available so far](data/matched-test.csv.gz) · [GPU-hour learning curves and per-schedule summaries](data/matched-schedules.csv.gz)
 
 ## Sensor eligibility and common simulation
 
@@ -70,7 +72,7 @@ The accepted SuperMimic weights scored 0.959812 and 0.959813 equal-clip normaliz
 
 Three GPU terminal-state repeatability checks were unresolved in the v12 campaign. The SE full-take change also shows that identical weights and data need not reproduce every fall. The deployment ranking uses paired trials in a common CPU MuJoCo arena. [Corrected campaign evidence](https://github.com/RX-00/wbc-mjlab/blob/36d7bac/docs/investigations/2026-10-26-stability/corrected-campaign-results.rst)
 
-The matched BONES set contains 128 train, 20 validation and 20 test motions per family before the overlap screen. Performers and motion templates are partitioned before training. All 840 BONES motions occur in the accepted actor's library. LAFAN uses an independent source and a hashed full-length G1 retarget with disjoint validation/test performers and takes. Its 30 Hz joint positions and translations are linearly interpolated and rotations use spherical interpolation onto the 50 Hz clock. WBC saw other LAFAN takes during original training. Confirmed archive membership, the kinematic overlap screen and its limits are documented. [BONES manifest](bones-motions.csv) · [LAFAN manifest](lafan-motions.csv) · [Split and screening protocol](protocol.md) · [BFM-Zero retarget source](https://github.com/RX-00/BFM-Zero/tree/b87916f52d3d9e6eeba484f5e80851a235191837)
+The matched BONES set contains 128 train, 20 validation and 20 test motions per family before the overlap screen. Performers and motion templates are partitioned before training. All 840 BONES motions occur in the accepted actor's library. There are 194 distinct BONES performers in train, 32 in validation and 29 in test, with no performer shared across partitions. LAFAN uses an independent source and a hashed full-length G1 retarget with disjoint validation/test performers and takes. Its 30 Hz joint positions and translations are linearly interpolated and rotations use spherical interpolation onto the 50 Hz clock. WBC saw other LAFAN takes during original training. All ten local WBC native motion file digests matched the data recorded for all six corrected checkpoints. Confirmed archive membership, the kinematic overlap screen and its limits are documented. [BONES manifest](bones-motions.csv) · [LAFAN manifest](lafan-motions.csv) · [Split and screening protocol](protocol.md) · [BFM-Zero retarget source](https://github.com/RX-00/BFM-Zero/tree/b87916f52d3d9e6eeba484f5e80851a235191837)
 
 Training data includes **Motion Data by Bones Studio**. Use of the underlying dataset is subject to the BONES Motion Capture Dataset License Agreement. [Motion Data by Bones Studio](https://bones.studio/)
 
@@ -90,3 +92,17 @@ Both panels share a camera, a 50 Hz clock and the cyan commanded pose. Left is a
 | [Completed dance turn with drift](videos/drift.mp4) | Both finish. Zest averages 1.68 m from the reference and fails tracking. Selected for the largest individual mean path error among completed pairs. |
 
 [Reproduction commands, checkpoint identities, machines and logs](reproduce.md)
+
+### Equal-cost videos of matched seed 42
+
+These BONES test motions passed the matched overlap screen. Left is from-scratch SuperMimic at 14.25 GPU-hours, right is WBC Preview at 14.15 GPU-hours. Both receive 2 Hz updates with 0.90 s of preview. Each caption identifies an outcome under the primary tracking rule. [Selection and trace identities](videos-matched/index.json)
+
+| Motion | Paired outcome |
+|---|---|
+| [Hands-behind-back walking stop](videos-matched/locomotion.mp4) | Both finish. WBC passes. SuperMimic averages 0.75 m from the path. |
+| [270° jogging turn](videos-matched/turns.mp4) | Both finish. SuperMimic passes and WBC exceeds tolerance during the turn. |
+| [Turning jump](videos-matched/jumping.mp4) | Both pass. Watch the feet and pelvis orientation on landing. |
+| [Upper-body gesture](videos-matched/upper_body.mp4) | Both pass with about 0.03 m mean path error. |
+| [Running start with a speed revision](videos-matched/revision.mp4) | Both pass after the new speed packet. |
+| [180° crawl](videos-matched/fall.mp4) | Neither passes. SuperMimic falls. WBC finishes but averages 1.16 m from the commanded path. |
+| [Completed walking trial with drift](videos-matched/drift.mp4) | Largest individual mean path error among pairs that finish. The feet keep moving while the path separates from the reference. |

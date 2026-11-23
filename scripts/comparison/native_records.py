@@ -49,7 +49,7 @@ def main():
           repeat_status=y["status"],
           original_observed=x["observed_steps"],
           repeat_observed=y["observed_steps"],
-          repeat_path_m=y["metrics"]["anchor_drift_m"],
+          repeat_anchor_drift_m=y["metrics"]["anchor_drift_m"],
           original_record=digest(fp),
           repeat_record=digest(rp),
         )
