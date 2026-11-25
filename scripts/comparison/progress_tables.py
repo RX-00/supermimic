@@ -12,6 +12,13 @@ from pathlib import Path
 from summarize import exclusions, read, summarize
 
 
+def cluster_hours(record):
+  _, mtime, start = record.read_text().splitlines()
+  previous = record.with_name("prior-allocation-seconds.txt")
+  seconds = int(previous.read_text()) if previous.is_file() else 0
+  return (seconds + int(mtime) - datetime.fromisoformat(start).timestamp()) / 3600
+
+
 def write(path, rows):
   fields = list(rows[0])
   with path.open("wb") as raw:
@@ -82,8 +89,7 @@ def main():
         / f"iteration-{step:06}"
         / "cluster-checkpoint.txt"
       )
-      _, mtime, start = record.read_text().splitlines()
-      hours = (int(mtime) - datetime.fromisoformat(start).timestamp()) / 3600
+      hours = cluster_hours(record)
     else:
       root = sroot / f"seed-{seed}"
       (snap,) = root.glob(f"logs/*/*/iteration-{step:06}/snapshot.json")

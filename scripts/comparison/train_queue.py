@@ -33,6 +33,8 @@ def train(args):
   out, packed = args.output.resolve(), args.packed.resolve()
   if sha(args.recipe) != RECIPE_SHA:
     raise ValueError("Expected archived accepted GenCoord run command")
+  if args.iterations < 1:
+    raise ValueError("Training duration must be positive")
   template = shlex.split(args.recipe.read_text())
   args_start = template.index("-m")
   out.mkdir(parents=True, exist_ok=False)
@@ -56,6 +58,7 @@ def train(args):
     cmd = [sys.executable, "-u", *template[args_start:]]
     for key, value in {
       "--motion-file": str(packed),
+      "--runner.max-iterations": str(args.iterations),
       "--env.seed": str(seed),
       "--runner.run-name": f"{out.name}-seed{seed}",
     }.items():
@@ -65,6 +68,7 @@ def train(args):
     out / "queue.json",
     dict(
       plans=plans,
+      iterations=args.iterations,
       service=args.service,
       recipe_sha256=RECIPE_SHA,
       manifest_sha256=sha(manifest),
@@ -119,10 +123,10 @@ def train(args):
         write(run / "status.json", state)
         if proc.returncode:
           raise SystemExit(proc.returncode)
-    final = list(run.glob("logs/*/*/iteration-300000/snapshot.json"))
+    final = list(run.glob(f"logs/*/*/iteration-{args.iterations:06d}/snapshot.json"))
     if (
       len(final) != 1
-      or json.loads(final[0].read_text())["completed_iterations"] != 300000
+      or json.loads(final[0].read_text())["completed_iterations"] != args.iterations
     ):
       raise RuntimeError(f"Missing final snapshot in {run}")
 
@@ -131,6 +135,7 @@ if __name__ == "__main__":
   p = argparse.ArgumentParser(description=__doc__)
   for k in ("recipe", "packed", "output"):
     p.add_argument(k, type=Path)
+  p.add_argument("--iterations", type=int, default=300000)
   p.add_argument("--service", required=True)
   p.add_argument("--seeds", nargs="+", type=int, required=True)
   train(p.parse_args())

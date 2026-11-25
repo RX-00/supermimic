@@ -9,6 +9,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from progress_tables import cluster_hours
 from select_checkpoints import select
 
 SEEDS = (42, 43, 44)
@@ -100,10 +101,7 @@ def main():
         if not (checkpoint / "finished").is_file():
           all_ready = False
           continue
-        _, mtime, start = (
-          (checkpoint / "cluster-checkpoint.txt").read_text().splitlines()
-        )
-        hours[step] = (int(mtime) - datetime.fromisoformat(start).timestamp()) / 3600
+        hours[step] = cluster_hours(checkpoint / "cluster-checkpoint.txt")
         for source in ("bones", "lafan"):
           reduce(
             checkpoint / source,

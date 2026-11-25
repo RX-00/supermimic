@@ -34,9 +34,14 @@ PYTHONPATH="$art/py-extra" "$eval_py" "$validation/sweep.py" "$base" \
   --actor "$art/sm-300k" --split validation --rates 5 --horizons 15 45 --revisions none --workers 2
 
 mapfile -t seeds < <(jq -r '.plans[].seed' "$campaign/queue.json")
+end=$(jq -r '.iterations // 300000' "$campaign/queue.json")
+milestones=(10000 50000 100000 150000 200000 250000 300000 400000 500000 650000 800000)
 shopt -s nullglob
 for seed in "${seeds[@]}"; do
-  for iteration in 010000 050000 100000 150000 200000 250000 300000; do
+  for step in "${milestones[@]}" "$end"; do
+    (( step <= end )) || continue
+    printf -v iteration '%06d' "$step"
+    if [[ -f "$validation/seed-$seed/iteration-$iteration/finished" ]]; then continue; fi
     while true; do
       meta=("$campaign/seed-$seed/logs/SuperMimic-GenCoord-G1"/*/"iteration-$iteration/snapshot.json")
       if (( ${#meta[@]} == 1 )) && jq -e '.sha256["actor.pt"]' "${meta[0]}" >/dev/null; then break; fi
