@@ -1,0 +1,218 @@
+[
+  {
+    "seed": 42,
+    "iteration": 10000,
+    "source": "bones",
+    "checkpoint": "80f9cb570d719ac40453a5cd1af3f617b9714890bfb98d38cc1141cd1fbb18c8",
+    "success": 0.3504887218045113,
+    "completion": 0.8218045112781955,
+    "path_m": 0.3689388438294082
+  },
+  {
+    "seed": 42,
+    "iteration": 10000,
+    "source": "lafan",
+    "checkpoint": "80f9cb570d719ac40453a5cd1af3f617b9714890bfb98d38cc1141cd1fbb18c8",
+    "success": 0.0,
+    "completion": 0.55,
+    "path_m": 1.066329685857633
+  },
+  {
+    "seed": 42,
+    "iteration": 50000,
+    "source": "bones",
+    "checkpoint": "d68a775e404092f760e8ebfb5a929bc2e33f1bf0226b68a486efd97e173bd039",
+    "success": 0.47242914979757084,
+    "completion": 0.8451127819548871,
+    "path_m": 0.30364355982561675
+  },
+  {
+    "seed": 42,
+    "iteration": 50000,
+    "source": "lafan",
+    "checkpoint": "d68a775e404092f760e8ebfb5a929bc2e33f1bf0226b68a486efd97e173bd039",
+    "success": 0.0,
+    "completion": 0.75,
+    "path_m": 0.8797383239707676
+  },
+  {
+    "seed": 42,
+    "iteration": 100000,
+    "source": "bones",
+    "checkpoint": "444fe2b03b786342ed471e16bcfbaae6e4a713f27ce843f525829b865664c2b5",
+    "success": 0.38225563909774435,
+    "completion": 0.8236842105263158,
+    "path_m": 0.34333701437677444
+  },
+  {
+    "seed": 42,
+    "iteration": 100000,
+    "source": "lafan",
+    "checkpoint": "444fe2b03b786342ed471e16bcfbaae6e4a713f27ce843f525829b865664c2b5",
+    "success": 0.0,
+    "completion": 0.75,
+    "path_m": 0.865040483794701
+  },
+  {
+    "seed": 42,
+    "iteration": 150000,
+    "source": "bones",
+    "checkpoint": "03fcbba9bc2f29a0ce6c3deda6f4f74b29e6b436ed07dc8938874e3a25d2c22a",
+    "success": 0.35756217466743784,
+    "completion": 0.8274436090225563,
+    "path_m": 0.33868943044358996
+  },
+  {
+    "seed": 42,
+    "iteration": 150000,
+    "source": "lafan",
+    "checkpoint": "03fcbba9bc2f29a0ce6c3deda6f4f74b29e6b436ed07dc8938874e3a25d2c22a",
+    "success": 0.025,
+    "completion": 0.6,
+    "path_m": 0.9413267149807694
+  },
+  {
+    "seed": 42,
+    "iteration": 200000,
+    "source": "bones",
+    "checkpoint": "acba94c539c40a9599a76aaf1ab79a9b34c22c8800577543798c289c41b5319d",
+    "success": 0.40515615962984386,
+    "completion": 0.8398496240601503,
+    "path_m": 0.3219557407201801
+  },
+  {
+    "seed": 42,
+    "iteration": 200000,
+    "source": "lafan",
+    "checkpoint": "acba94c539c40a9599a76aaf1ab79a9b34c22c8800577543798c289c41b5319d",
+    "success": 0.0,
+    "completion": 0.725,
+    "path_m": 0.8331277515086943
+  },
+  {
+    "seed": 42,
+    "iteration": 250000,
+    "source": "bones",
+    "checkpoint": "5cc2c8133a64907d70b8404cbe26679c61ad7524d2638d0b17b468f5a21fe544",
+    "success": 0.38113360323886636,
+    "completion": 0.8469924812030075,
+    "path_m": 0.3262049829917881
+  },
+  {
+    "seed": 42,
+    "iteration": 250000,
+    "source": "lafan",
+    "checkpoint": "5cc2c8133a64907d70b8404cbe26679c61ad7524d2638d0b17b468f5a21fe544",
+    "success": 0.0,
+    "completion": 0.75,
+    "path_m": 0.8202005071850603
+  },
+  {
+    "seed": 42,
+    "iteration": 300000,
+    "source": "bones",
+    "checkpoint": "982a0d47f564c9bb3417dea8d63e99fac898a92dd09d63c2a0609b503f947304",
+    "success": 0.3745401966454598,
+    "completion": 0.8469924812030075,
+    "path_m": 0.32842970730300924
+  },
+  {
+    "seed": 42,
+    "iteration": 300000,
+    "source": "lafan",
+    "checkpoint": "982a0d47f564c9bb3417dea8d63e99fac898a92dd09d63c2a0609b503f947304",
+    "success": 0.0,
+    "completion": 0.7,
+    "path_m": 0.8519346261738445
+  },
+  {
+    "seed": 42,
+    "iteration": 400000,
+    "source": "bones",
+    "checkpoint": "86a53013033214d01787a4fa7b837629d5d7cc8e20573be3525d4603f81d9264",
+    "success": 0.36817813765182184,
+    "completion": 0.8488721804511279,
+    "path_m": 0.32973140054815264
+  },
+  {
+    "seed": 42,
+    "iteration": 400000,
+    "source": "lafan",
+    "checkpoint": "86a53013033214d01787a4fa7b837629d5d7cc8e20573be3525d4603f81d9264",
+    "success": 0.0,
+    "completion": 0.65,
+    "path_m": 0.8233382955948813
+  },
+  {
+    "seed": 42,
+    "iteration": 500000,
+    "source": "bones",
+    "checkpoint": "92e970351e5c934ced05f1063e1383273868b5fe7d4b5e3ec1681da276bc9102",
+    "success": 0.39113360323886637,
+    "completion": 0.8469924812030075,
+    "path_m": 0.33305059167551176
+  },
+  {
+    "seed": 42,
+    "iteration": 500000,
+    "source": "lafan",
+    "checkpoint": "92e970351e5c934ced05f1063e1383273868b5fe7d4b5e3ec1681da276bc9102",
+    "success": 0.0,
+    "completion": 0.65,
+    "path_m": 0.8622692710000974
+  },
+  {
+    "seed": 42,
+    "iteration": 650000,
+    "source": "bones",
+    "checkpoint": "55f8af02739007e8de462826c8744fdb3dbdaca8da973eaed1d3081959ea4128",
+    "success": 0.3712984384037016,
+    "completion": 0.8077067669172933,
+    "path_m": 0.3070729399249469
+  },
+  {
+    "seed": 42,
+    "iteration": 650000,
+    "source": "lafan",
+    "checkpoint": "55f8af02739007e8de462826c8744fdb3dbdaca8da973eaed1d3081959ea4128",
+    "success": 0.025,
+    "completion": 0.65,
+    "path_m": 0.7943607041342199
+  },
+  {
+    "seed": 42,
+    "iteration": 800000,
+    "source": "bones",
+    "checkpoint": "c48216aaa13b5699c348ddac7aae0155ecabc69038c3eee1566a076a3ecc32c2",
+    "success": 0.4188027761711972,
+    "completion": 0.8327067669172932,
+    "path_m": 0.3289060104773676
+  },
+  {
+    "seed": 42,
+    "iteration": 800000,
+    "source": "lafan",
+    "checkpoint": "c48216aaa13b5699c348ddac7aae0155ecabc69038c3eee1566a076a3ecc32c2",
+    "success": 0.0,
+    "completion": 0.65,
+    "path_m": 0.8849047855179583
+  },
+  {
+    "seed": 42,
+    "iteration": 1000000,
+    "source": "bones",
+    "checkpoint": "9d8ca1978f6348ad44c7908c33c6c9540efd03e855b7c69db6be0e742f4bc7e4",
+    "success": 0.3995170618854829,
+    "completion": 0.8005639097744361,
+    "path_m": 0.3118201828615008
+  },
+  {
+    "seed": 42,
+    "iteration": 1000000,
+    "source": "lafan",
+    "checkpoint": "9d8ca1978f6348ad44c7908c33c6c9540efd03e855b7c69db6be0e742f4bc7e4",
+    "success": 0.0,
+    "completion": 0.55,
+    "path_m": 0.8244851840676751
+  }
+]

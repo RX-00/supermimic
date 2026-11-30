@@ -1,18 +1,15 @@
 """Check the published controller decision tables against their paired trial records."""
 
 import argparse
-import csv
-import gzip
 import json
+from collections import defaultdict
 from pathlib import Path
+from statistics import mean
 
-import numpy as np
+from matched_report import SEEDS, matched, trials
+from paired_interval import interval
 from summarize import exclusions, planner, read, summarize
-
-
-def trials(path):
-  with gzip.open(path, "rt") as stream:
-    return list(csv.DictReader(stream))
+from validation_diagnostics import summaries
 
 
 def table_line(text, cells):
@@ -34,6 +31,7 @@ def check(doc):
     "Wbc-G1-Zest": "WBC Zest v12",
     "Wbc-G1": "WBC G1 v12",
   }
+  paired = {}
   for task, label in labels.items():
     selected = planner([r for r in validation if r["task"] == task])
     if selected != fixed[task]:
@@ -50,6 +48,12 @@ def check(doc):
     if len(a) != 40:
       raise ValueError(task)
     (s,) = summarize(a)
+    paired[task] = {
+      (0, r["family"], r["source"], r["motion"], r["revision"]): float(
+        r["primary_success"]
+      )
+      for r in a
+    }
 
     counts = {
       k: sum(int(r[k]) for r in a)
@@ -80,6 +84,12 @@ def check(doc):
         ],
       ],
     )
+  actual = interval(paired["SuperMimic-GenCoord-G1"], paired["Wbc-G1-Zest"])
+  assert actual == json.loads((doc / "existing-paired.json").read_text())
+  native_sm = read(doc / "native-supermimic.csv")
+  returns = " and ".join(f"{float(r['mean_normalized_return']):.6f}" for r in native_sm)
+  failures = " and ".join(r["failed_motions"] for r in native_sm)
+  assert returns in text and f"{failures} failures" in text
   native = read(doc / "native-wbc.csv")
   for task in sorted({r["task"] for r in native}):
     group = [r for r in native if r["task"] == task]
@@ -93,42 +103,105 @@ def check(doc):
         )
       )
     table_line(text, [task.removeprefix("Wbc-").replace("G1-", ""), *columns])
-  matched = trials(doc / "data/matched-schedules.csv.gz")
-  for seed in ("42", "43"):
-    vals = {}
-    for r in matched:
-      p = r["pipeline"]
-      if (r["seed"], r["partition"], r["rate"], r["preview_steps"]) != (
-        seed,
-        "test",
-        "2",
-        "45",
-      ):
-        continue
-      if r["iteration"] != ("45000" if p == "wbc" else "300000"):
-        continue
-      vals[p, r["corpus"]] = float(r["primary_success"])
-      vals[p, "hours"] = float(r["hours"])
-    # SuperMimic allocation includes process shutdown; snapshot and final allocation can differ by seconds.
-    fields = [f"{vals[p, 'hours']:.2f}" for p in ("sm", "wbc")]
-    row = next(line for line in text.splitlines() if line.startswith(f"| {seed} |"))
-    displayed = row.split("|")[2].strip().split(" / ")
-    np.testing.assert_allclose(
-      [float(x) for x in displayed], [float(x) for x in fields], rtol=0, atol=0.011
+  sections, budgets = matched(doc)
+  for name, section in sections.items():
+    if section not in text:
+      raise ValueError(f"Published matched {name} differs from trial records")
+  for corpus, budget in budgets.items():
+    assert budget == json.loads(
+      (doc / f"data/budget-interval-{corpus}.json").read_text()
     )
-    table_line(
-      text,
-      [
-        seed,
-        " / ".join(displayed),
-        *[
-          " / ".join(f"{vals[p, c]:.1%}" for p in ("sm", "wbc"))
-          for c in ("bones", "lafan")
+
+  grouped = defaultdict(list)
+  omitted = {
+    c: exclusions(doc / "overlap.csv", c, "matched") for c in ("bones", "lafan")
+  }
+  for r in trials(doc / "data/matched-validation.csv.gz"):
+    assert r["split"] == "validation"
+    if r["motion"] not in omitted[r["corpus"]]:
+      grouped[r["pipeline"], int(r["seed"]), int(r["iteration"]), r["corpus"]].append(r)
+  cost = {
+    (r["pipeline"], int(r["seed"]), int(r["iteration"])): float(r["hours"])
+    for r in trials(doc / "data/matched-schedules.csv.gz")
+    if r["partition"] == "validation"
+  }
+  allocations = json.loads((doc / "data/gpu-budgets.json").read_text())
+  for policy, name in (("sm", "supermimic"), ("wbc", "wbc")):
+    saved = json.loads((doc / f"{name}-selection.json").read_text())
+    grids = defaultdict(list)
+    for seed in SEEDS:
+      curve = [row for row in saved["curves"] if row["seed"] == seed]
+      for row in curve:
+        metrics = summarize(grouped[policy, seed, row["step"], "bones"])
+        assert [(m["rate"], m["preview_steps"]) for m in metrics] == [(5, 15), (5, 45)]
+        assert row["success"] == mean(m["primary_success"] for m in metrics)
+        assert row["path"] == mean(m["path_m_mean"] for m in metrics)
+        assert {m["checkpoint"] for m in metrics} == {row["checkpoint"]}
+      best = min(curve, key=lambda r: (-r["success"], r["path"], r["step"]))
+      assert [r for r in curve if r["selected"]] == [best]
+      for m in summarize(grouped[policy, seed, best["step"], "lafan"]):
+        grids[m["rate"], m["preview_steps"]].append(m["primary_success"])
+      if policy == "wbc":
+        target = allocations[str(seed)]
+        nearest = min(
+          curve, key=lambda r: abs(cost[policy, seed, r["step"]] - target["sm_hours"])
+        )
+        assert target["step"] == nearest["step"]
+        assert cost[policy, seed, nearest["step"]] == target["wbc_hours"]
+      last = max(curve, key=lambda r: r["step"])
+      table_line(
+        text,
+        [
+          "SuperMimic" if policy == "sm" else "WBC Preview",
+          seed,
+          f"{best['step']:,}",
+          f"{best['success']:.1%}",
+          f"{cost[policy, seed, best['step']]:.2f}",
+          f"{last['step']:,}",
+          f"{last['success']:.1%}",
+          f"{allocations[str(seed)][policy + '_hours']:.2f}",
         ],
-      ],
+      )
+    grid = [
+      dict(rate=k[0], preview_steps=k[1], primary_success=mean(values))
+      for k, values in sorted(grids.items())
+    ]
+    assert len(grid) == 9 and all(
+      len(values) == len(SEEDS) for values in grids.values()
     )
+    assert grid == saved["planner_grid"] and planner(grid) == saved["interface"]
+  points = summaries(
+    trials(doc / "data/diagnostic-validation.csv.gz"), doc / "overlap.csv"
+  )
+  assert points == json.loads((doc / "data/validation-diagnostics.json").read_text())
+  duration = [
+    {k: v for k, v in p.items() if k not in {"experiment", "hours"}}
+    for p in points
+    if p["experiment"] == "SuperMimic 1M"
+  ]
+  assert duration == json.loads((doc / "data/duration-curve.json").read_text())
+  for name in ("SuperMimic 1M", "WBC late checkpoints"):
+    for b in (p for p in points if p["experiment"] == name and p["source"] == "bones"):
+      ext = next(
+        p
+        for p in points
+        if p["experiment"] == name
+        and p["source"] == "lafan"
+        and p["iteration"] == b["iteration"]
+      )
+      table_line(
+        text,
+        [
+          name,
+          f"{b['iteration']:,}",
+          f"{b['hours']:.2f}",
+          f"{b['success']:.1%}",
+          f"{ext['success']:.1%}",
+        ],
+      )
   print(
-    "Verified 3 controller rows, 15 family counts, 6 native reproduction rows and 2 paired budget rows."
+    "Verified existing and native results, matched test tables and intervals, six validation curves, "
+    "two planner selections, three GPU-hour matches and both duration diagnostics."
   )
 
 

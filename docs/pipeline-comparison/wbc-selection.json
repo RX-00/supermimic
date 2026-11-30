@@ -1,0 +1,248 @@
+{
+  "curves": [
+    {
+      "seed": 42,
+      "step": 5000,
+      "checkpoint": "5a9819943d755911a80fa1e4d2328f5b2e01b14f3c45700cf7768f4d0d8681cf",
+      "success": 0.2219201850780798,
+      "path": 0.6244916615774236,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 25000,
+      "checkpoint": "817646cbe75d7984360c78a4632577088599f127c5dc3883db117901366afbd4",
+      "success": 0.24739155581260847,
+      "path": 0.45387326538023165,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 45000,
+      "checkpoint": "f0324145bc1ce8f1ffbd61ab4d8cc5a01a6d01a2aa1d6babcac63add47ea8af2",
+      "success": 0.3653875072296125,
+      "path": 0.4020882552616579,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 75000,
+      "checkpoint": "afd6bb6972c8ceb1ba613111c0979ce9bf7396005335e933857bc1e3772d30b9",
+      "success": 0.44949392712550607,
+      "path": 0.3684424955623093,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 100000,
+      "checkpoint": "03b15b2f3074f0e7e01317ed3a6820a17fefff8eec7159593598b0854c25f9de",
+      "success": 0.4447570850202429,
+      "path": 0.35890585088717314,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 150000,
+      "checkpoint": "c5209c734cf51c842836f68b92fb84b5c757bafb478b63a480d62d478d066b6f",
+      "success": 0.37759398496240604,
+      "path": 0.375129180114909,
+      "selected": false
+    },
+    {
+      "seed": 42,
+      "step": 175000,
+      "checkpoint": "843ba2fe89084e4d7ccde0fab13ade4004c7ca1c17e4c78b6a8e66d54d1184c9",
+      "success": 0.4649566223250434,
+      "path": 0.38600840154340554,
+      "selected": true
+    },
+    {
+      "seed": 42,
+      "step": 199999,
+      "checkpoint": "56eed9e7ef742e12f51be2504ad0d573ee750bbaed1f7cd28e50871473a4f480",
+      "success": 0.46158183921341817,
+      "path": 0.3149689794586459,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 5000,
+      "checkpoint": "f7d99b9dbd1be260ee7339138538f11781ae187bcb49ee9c81f5309137283df8",
+      "success": 0.16619433198380568,
+      "path": 0.6429407573584011,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 25000,
+      "checkpoint": "b59a854325056e76dc40f977b652d48743b11c40137037cd10a158bf4ed62af8",
+      "success": 0.326925968768074,
+      "path": 0.4721673467966365,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 45000,
+      "checkpoint": "fe1de9e0f7875897bce5077c8cb76b5a91915b89b643e5eb066e53aa77c31d86",
+      "success": 0.35475997686524,
+      "path": 0.4208229138115644,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 75000,
+      "checkpoint": "8d16ccbd38621475b110a4f70cca97685bd17841921b100ff3037900f3aaaa45",
+      "success": 0.4445170618854829,
+      "path": 0.40099194381656933,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 100000,
+      "checkpoint": "9b5df96b88c90bc1a029eace04b294d742ed0c9939463528e8800f6f744e4965",
+      "success": 0.4309138230190862,
+      "path": 0.3789196659394877,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 150000,
+      "checkpoint": "2184ad5ec7290bbd9df3c16cf5f89d5382e857a64b486af2336fd5bc46c621de",
+      "success": 0.4501561596298438,
+      "path": 0.31099580201302957,
+      "selected": false
+    },
+    {
+      "seed": 43,
+      "step": 175000,
+      "checkpoint": "f7f0d8573c58fef06bbc8bd57512d9b65b8ad1acec80a3cdbad4a2765fd81d42",
+      "success": 0.4570879120879121,
+      "path": 0.3264110461749933,
+      "selected": true
+    },
+    {
+      "seed": 43,
+      "step": 199999,
+      "checkpoint": "8175416f117967a329b1345d5a27e8a11df083276d451846565c155edcc570cd",
+      "success": 0.4215818392134182,
+      "path": 0.33241889017041737,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 5000,
+      "checkpoint": "2ce0ee517cc81e4611ee9bab3a9cd869be50dbda22048f42776cc35e8187f113",
+      "success": 0.1729757085020243,
+      "path": 0.7040448909963636,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 25000,
+      "checkpoint": "03c9135b40577deb36147502c83c44cd989ed93fc8d90c180277c769175f2b35",
+      "success": 0.25573163678426836,
+      "path": 0.4808339536916759,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 45000,
+      "checkpoint": "852995bb090585ca4ad9edacc4b2fd50a4c468707d944969a17a75c99c925e53",
+      "success": 0.29514459224985545,
+      "path": 0.4750971449852914,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 75000,
+      "checkpoint": "41079c5378a588116c20fb1f49f6c365ee82c8acc63cdeb6776da0f2a8b50149",
+      "success": 0.39322151532677846,
+      "path": 0.4189352748295692,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 100000,
+      "checkpoint": "9233106652667b1ecff905d3f57a5a35925fe5789214549eb3e40bfe1140c6ec",
+      "success": 0.3569462116830538,
+      "path": 0.42806444470600913,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 150000,
+      "checkpoint": "400a0eb4f97ea2b106e46195199938757e9586d6f952fca089bba3dade4bc7df",
+      "success": 0.4410323886639676,
+      "path": 0.3648864600262862,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 175000,
+      "checkpoint": "dce86e72fbd485d31bc1048e34d5393651f4f1da9ecb05439ac2af4d31abae15",
+      "success": 0.45552631578947367,
+      "path": 0.38611785319017056,
+      "selected": false
+    },
+    {
+      "seed": 44,
+      "step": 199999,
+      "checkpoint": "cb14ccb0fc4c07701f30fd259ffe76560dd6f03f1452889815a6fc7721c3b1b0",
+      "success": 0.5463794100636206,
+      "path": 0.32774286429858795,
+      "selected": true
+    }
+  ],
+  "planner_grid": [
+    {
+      "rate": 2,
+      "preview_steps": 5,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 2,
+      "preview_steps": 15,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 2,
+      "preview_steps": 45,
+      "primary_success": 0.016666666666666666
+    },
+    {
+      "rate": 5,
+      "preview_steps": 5,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 5,
+      "preview_steps": 15,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 5,
+      "preview_steps": 45,
+      "primary_success": 0.008333333333333333
+    },
+    {
+      "rate": 10,
+      "preview_steps": 5,
+      "primary_success": 0.0
+    },
+    {
+      "rate": 10,
+      "preview_steps": 15,
+      "primary_success": 0.008333333333333333
+    },
+    {
+      "rate": 10,
+      "preview_steps": 45,
+      "primary_success": 0.016666666666666666
+    }
+  ],
+  "interface": {
+    "rate": 2,
+    "preview_steps": 5,
+    "primary_success": 0.0
+  }
+}

@@ -1,11 +1,11 @@
 {
-  "difference": 0.022629282482223657,
+  "difference": 0.014441930618401209,
   "percentile95": [
-    -0.021976890756302513,
-    0.06784926470588235
+    -0.03590266106442576,
+    0.06128867700926525
   ],
   "replicates": 10000,
-  "training_seeds": 2,
+  "training_seeds": 3,
   "pairs_per_seed": 166,
   "source_performances": 83
 }
